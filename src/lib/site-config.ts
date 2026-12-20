@@ -8,6 +8,7 @@ export const SITE_CONFIG = {
 
   // Site Metadata
   siteTitle: "Xuanqi.dev",
+  siteUrl: "https://www.xuanqi.dev",
   siteDescription:
     "Personal blog about web development, programming, and technology",
 
