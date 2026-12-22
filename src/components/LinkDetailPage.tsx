@@ -6,6 +6,7 @@ import { MDX_COMPONENTS } from "@/components/mdx-components";
 import { TableOfContents } from "@/components/table-of-contents";
 import { Badge } from "@/components/ui/badge";
 import { compileMDX } from "next-mdx-remote/rsc";
+import { remarkTableLabels } from "@/lib/remark-table-labels";
 import remarkGfm from "remark-gfm";
 import rehypeShiki from "@shikijs/rehype";
 import Link from "next/link";
@@ -29,7 +30,7 @@ export default async function LinkDetailPage({ link }: LinkDetailPageProps) {
     components: MDX_COMPONENTS,
     options: {
       mdxOptions: {
-        remarkPlugins: [remarkGfm, remarkHeadings(tocItems)],
+        remarkPlugins: [remarkGfm, remarkTableLabels, remarkHeadings(tocItems)],
         rehypePlugins: [
           [
             rehypeShiki,

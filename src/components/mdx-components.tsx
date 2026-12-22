@@ -1,3 +1,4 @@
+import { ArticleTable } from "./ArticleTable";
 import { ReactNode } from "react";
 import { ExcalidrawEmbed } from "./ExcalidrawEmbed";
 import { CodeBlock } from "./CodeBlock";
@@ -8,21 +9,21 @@ interface MDXComponentProps {
 }
 
 // Custom components for MDX
-export const MDX_COMPONENTS = {
+export const createMdxComponents = (language = "en") => ({
   // From https://ui.shadcn.com/docs/components/typography
   h1: ({ children, ...props }: MDXComponentProps) => {
     return (
       <h1
         tabIndex={-1}
-        className="scroll-mt-32 sm:scroll-mt-20 mb-6 mt-0 text-4xl font-semibold leading-tight tracking-tight text-foreground"
+        className="group relative scroll-mt-26 sm:scroll-mt-20 mb-6 mt-0 text-4xl font-semibold leading-tight tracking-tight text-foreground"
         {...props}
       >
         {children}
         {typeof props.id === "string" && (
           <a
             href={`#${props.id}`}
-            aria-label="Link to this section"
-            className="ml-2 text-muted-foreground/50 no-underline hover:text-link focus-visible:text-link"
+            aria-label={language === "zh" ? "本节链接" : "Link to this section"}
+            className="absolute right-full pr-1 sm:pr-2 text-muted-foreground no-underline opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 hover:text-link focus-visible:text-link"
           >
             #
           </a>
@@ -34,15 +35,15 @@ export const MDX_COMPONENTS = {
     return (
       <h2
         tabIndex={-1}
-        className="scroll-mt-32 sm:scroll-mt-20 mb-4 mt-10 text-2xl sm:text-[1.625rem] font-semibold leading-[1.3] tracking-tight text-foreground first:mt-0"
+        className="group relative scroll-mt-26 sm:scroll-mt-20 mb-3 mt-12 font-serif text-2xl sm:text-[1.75rem] font-semibold leading-[1.3] tracking-tight text-foreground first:mt-0"
         {...props}
       >
         {children}
         {typeof props.id === "string" && (
           <a
             href={`#${props.id}`}
-            aria-label="Link to this section"
-            className="ml-2 text-muted-foreground/50 no-underline hover:text-link focus-visible:text-link"
+            aria-label={language === "zh" ? "本节链接" : "Link to this section"}
+            className="absolute right-full pr-1 sm:pr-2 text-muted-foreground no-underline opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 hover:text-link focus-visible:text-link"
           >
             #
           </a>
@@ -54,15 +55,15 @@ export const MDX_COMPONENTS = {
     return (
       <h3
         tabIndex={-1}
-        className="scroll-mt-32 sm:scroll-mt-20 mb-3 mt-8 text-xl sm:text-[1.3125rem] font-semibold leading-[1.35] tracking-tight text-foreground"
+        className="group relative scroll-mt-26 sm:scroll-mt-20 mb-3 mt-8 font-serif text-xl sm:text-[1.375rem] font-semibold leading-[1.35] tracking-tight text-foreground"
         {...props}
       >
         {children}
         {typeof props.id === "string" && (
           <a
             href={`#${props.id}`}
-            aria-label="Link to this section"
-            className="ml-2 text-muted-foreground/50 no-underline hover:text-link focus-visible:text-link"
+            aria-label={language === "zh" ? "本节链接" : "Link to this section"}
+            className="absolute right-full pr-1 sm:pr-2 text-muted-foreground no-underline opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 hover:text-link focus-visible:text-link"
           >
             #
           </a>
@@ -74,15 +75,15 @@ export const MDX_COMPONENTS = {
     return (
       <h4
         tabIndex={-1}
-        className="scroll-mt-32 sm:scroll-mt-20 mb-3 mt-6 text-lg font-semibold leading-tight tracking-tight text-foreground"
+        className="group relative scroll-mt-26 sm:scroll-mt-20 mb-3 mt-6 text-lg font-semibold leading-tight tracking-tight text-foreground"
         {...props}
       >
         {children}
         {typeof props.id === "string" && (
           <a
             href={`#${props.id}`}
-            aria-label="Link to this section"
-            className="ml-2 text-muted-foreground/50 no-underline hover:text-link focus-visible:text-link"
+            aria-label={language === "zh" ? "本节链接" : "Link to this section"}
+            className="absolute right-full pr-1 sm:pr-2 text-muted-foreground no-underline opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 hover:text-link focus-visible:text-link"
           >
             #
           </a>
@@ -92,7 +93,7 @@ export const MDX_COMPONENTS = {
   },
   p: ({ children, ...props }: MDXComponentProps) => (
     <p
-      className="mb-4 text-base sm:text-[1.0625rem] leading-[1.75] text-foreground [&:not(:first-child)]:mt-4"
+      className="mb-5 text-base sm:text-lg leading-[1.68] text-foreground"
       {...props}
     >
       {children}
@@ -100,7 +101,7 @@ export const MDX_COMPONENTS = {
   ),
   blockquote: ({ children, ...props }: MDXComponentProps) => (
     <blockquote
-      className="my-7 border-l-2 border-border pl-5 [&_p]:text-muted-foreground text-base sm:text-[1.0625rem] leading-[1.75] text-muted-foreground"
+      className="my-7 border-l-2 border-border pl-5 [&_p]:text-muted-foreground text-base sm:text-lg leading-[1.68] text-muted-foreground"
       {...props}
     >
       {children}
@@ -110,12 +111,14 @@ export const MDX_COMPONENTS = {
   // Inline code styling is handled via CSS: :not(pre) > code
   // code block
   pre: ({ children, ...props }: MDXComponentProps) => (
-    <CodeBlock {...props}>{children}</CodeBlock>
+    <CodeBlock {...props} locale={language}>
+      {children}
+    </CodeBlock>
   ),
 
   ul: ({ children, ...props }: MDXComponentProps) => (
     <ul
-      className="my-5 list-disc pl-6 space-y-2 text-base sm:text-[1.0625rem] leading-[1.75] text-foreground"
+      className="my-5 list-disc pl-6 space-y-2 text-base sm:text-lg leading-[1.68] text-foreground"
       {...props}
     >
       {children}
@@ -124,7 +127,7 @@ export const MDX_COMPONENTS = {
 
   ol: ({ children, ...props }: MDXComponentProps) => (
     <ol
-      className="my-5 list-decimal pl-6 space-y-2 text-base sm:text-[1.0625rem] leading-[1.75] text-foreground"
+      className="my-5 list-decimal pl-6 space-y-2 text-base sm:text-lg leading-[1.68] text-foreground"
       {...props}
     >
       {children}
@@ -155,7 +158,7 @@ export const MDX_COMPONENTS = {
   a: ({ children, href, ...props }: MDXComponentProps & { href?: string }) => (
     <a
       href={href}
-      className="text-link underline decoration-link/40 underline-offset-4 transition-colors hover:text-link-hover hover:decoration-link"
+      className="text-foreground underline decoration-link/75 underline-offset-4 transition-colors hover:text-link-hover hover:decoration-link"
       {...props}
     >
       {children}
@@ -163,16 +166,22 @@ export const MDX_COMPONENTS = {
   ),
 
   table: ({ children, ...props }: MDXComponentProps) => (
-    <div
-      role="region"
-      aria-label="Scrollable table"
-      tabIndex={0}
-      className="my-7 overflow-x-auto rounded-lg border border-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
-    >
+    <ArticleTable label={language === "zh" ? "文章表格" : "Article table"}>
       <table className="!my-0" {...props}>
         {children}
       </table>
-    </div>
+    </ArticleTable>
+  ),
+
+  td: ({ children, ...props }: MDXComponentProps) => (
+    <td {...props}>
+      {typeof props["data-label"] === "string" && (
+        <span aria-hidden="true" className="table-cell-label">
+          {props["data-label"]}
+        </span>
+      )}
+      {children}
+    </td>
   ),
 
   // Excalidraw component
@@ -185,4 +194,6 @@ export const MDX_COMPONENTS = {
     height?: number;
     [key: string]: unknown;
   }) => <ExcalidrawEmbed src={src} height={height} {...props} />,
-};
+});
+
+export const MDX_COMPONENTS = createMdxComponents();

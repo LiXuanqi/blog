@@ -1,16 +1,17 @@
-import { MDX_COMPONENTS } from "@/components/mdx-components";
+import { createMdxComponents } from "@/components/mdx-components";
 import { TableOfContents } from "@/components/table-of-contents";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Badge } from "@/components/ui/badge";
 import { compileMDX } from "next-mdx-remote/rsc";
+import { remarkTableLabels } from "@/lib/remark-table-labels";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeShiki from "@shikijs/rehype";
 import rehypeKatex from "rehype-katex";
 import Image from "next/image";
 import Link from "next/link";
-import { AudienceBadge } from "@/components/audience-badge";
-import { ArrowLeft, Clock3, CalendarDays } from "lucide-react";
+import { AUDIENCE_LEVEL_LABELS } from "@/lib/content/audience-level";
+import { ArrowLeft } from "lucide-react";
 import { MarkdownDocument } from "@/lib/content/types";
 import { formatContentDate } from "@/lib/format-content-date";
 import { BlogFrontmatter } from "@/lib/content/frontmatter";
@@ -40,16 +41,31 @@ export default async function PostDetailPage({
 
   const backBaseUrl = "/posts";
   const backUrl = locale ? `/${locale}${backBaseUrl}` : backBaseUrl;
-  const backText = "Back to Posts";
+  const chinese = post.language === "zh";
+  const backText = chinese ? "返回文章列表" : "Back to Posts";
+  const audienceLabels = chinese
+    ? {
+        everyone: "适合所有人",
+        beginner: "入门",
+        intermediate: "进阶",
+        advanced: "高级",
+      }
+    : AUDIENCE_LEVEL_LABELS;
+  const contentsLabel = chinese ? "文章目录" : "On this page";
   const coverImage = frontmatter.image;
 
   const { content } = await compileMDX({
     source: post.content,
-    components: MDX_COMPONENTS,
+    components: createMdxComponents(post.language),
     options: {
       mdxOptions: {
         // Github markdown flavor + math support
-        remarkPlugins: [remarkGfm, remarkMath, remarkHeadings(tocItems)],
+        remarkPlugins: [
+          remarkGfm,
+          remarkTableLabels,
+          remarkMath,
+          remarkHeadings(tocItems),
+        ],
         rehypePlugins: [
           // Math rendering
           rehypeKatex,
@@ -76,6 +92,7 @@ export default async function PostDetailPage({
                 "rust",
                 "java",
                 "yaml",
+                "toml",
                 "sql",
                 "dockerfile",
               ],
@@ -101,96 +118,95 @@ export default async function PostDetailPage({
   });
 
   return (
-    <div className="max-w-6xl mx-auto px-6 pb-12 pt-8">
-      <div className="flex justify-center gap-10 lg:gap-12">
-        {/* Main Content */}
-        <article className="w-full min-w-0 max-w-[680px]">
-          <header className="mb-8">
-            {/* Back button */}
+    <div className="px-6 pb-12 pt-5 sm:pt-8">
+      <article
+        lang={post.language}
+        className={`post-reading grid grid-cols-[1fr_minmax(0,650px)_1fr] ${tocItems.length ? "lg:grid-cols-[minmax(0,1fr)_650px_minmax(17rem,1fr)]" : ""}`}
+      >
+        <header className="col-start-2 min-w-0 mb-1 border-b border-border pb-3 sm:mb-8 sm:pb-6">
+          <div className="mb-3 sm:mb-5 flex items-center justify-between gap-4">
             <Link
               href={backUrl}
-              className="mb-4 inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="size-4" />
               {backText}
             </Link>
-
-            <div className="space-y-3">
-              <h1 className="font-serif text-3xl font-semibold leading-[1.15] text-balance text-foreground sm:text-[2.5rem]">
-                {frontmatter.title}
-              </h1>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
-                <span className="inline-flex items-center gap-1.5">
-                  <CalendarDays className="h-4 w-4" />
-                  {formattedDate}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock3 className="h-4 w-4" />
-                  {readingTime}
-                </span>
-                <AudienceBadge level={frontmatter.audience_level} />
-              </div>
-
-              {showDraftBanner && (
-                <div>
-                  <Badge variant="destructive">Draft - not published</Badge>
-                </div>
-              )}
-
-              {frontmatter.description && (
-                <p className="max-w-3xl text-base leading-7 sm:text-lg sm:leading-8 text-muted-foreground">
-                  {frontmatter.description}
-                </p>
-              )}
-
-              {frontmatter.tags && frontmatter.tags.length > 0 && (
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {frontmatter.tags.map((tag) => (
-                    <Badge key={tag} variant="secondary">
-                      #{tag}
-                    </Badge>
-                  ))}
-                </div>
-              )}
-
-              {/* Language Switcher */}
-              <div className="pt-1">
-                <LanguageSwitcher
-                  currentLanguage={post.language}
-                  availableLanguages={post.availableLanguages || []}
-                />
-              </div>
-            </div>
-            {coverImage && (
-              <div className="relative mt-6 aspect-video w-full overflow-hidden rounded-2xl border border-border bg-transparent shadow-sm">
-                <Image
-                  src={coverImage}
-                  alt={frontmatter.title}
-                  fill
-                  sizes="(min-width: 1024px) 768px, 100vw"
-                  priority
-                  className="object-contain"
-                />
-              </div>
+            <LanguageSwitcher
+              slug={post.slug}
+              language={post.language}
+              availableLanguages={post.availableLanguages}
+            />
+          </div>
+          <div className="space-y-2 sm:space-y-4">
+            <h1 className="font-serif text-3xl font-semibold leading-[1.15] text-balance text-foreground sm:text-[2.5rem]">
+              {frontmatter.title}
+            </h1>
+            {frontmatter.description && (
+              <p className="text-base leading-6 sm:text-lg sm:leading-relaxed text-muted-foreground">
+                {frontmatter.description}
+              </p>
             )}
-          </header>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-sm text-muted-foreground">
+              <span>{formattedDate}</span>
+              <span aria-hidden="true">·</span>
+              <span>{readingTime}</span>
+              <span aria-hidden="true">·</span>
+              <span>
+                <span className="sr-only">
+                  {chinese ? "适合读者：" : "Audience: "}
+                </span>
+                {audienceLabels[frontmatter.audience_level ?? "everyone"]}
+              </span>
+              {showDraftBanner && (
+                <Badge variant="outline" className="text-muted-foreground">
+                  {chinese ? "草稿，尚未发布" : "Draft - not published"}
+                </Badge>
+              )}
+            </div>
+          </div>
+          {coverImage && (
+            <Image
+              src={coverImage}
+              alt={frontmatter.title}
+              width={1536}
+              height={1024}
+              sizes="(min-width: 640px) 480px, 240px"
+              priority
+              className="mx-auto mt-4 h-auto w-60 max-w-full rounded-xl sm:mt-6 sm:w-[480px]"
+            />
+          )}
+        </header>
 
-          {/* Mobile TOC */}
-          <TableOfContents items={tocItems} variant="mobile" />
-
-          <div className="article-content min-w-0 font-sans">{content}</div>
-        </article>
-
-        {/* Right Sidebar */}
+        <div className="col-start-2 min-w-0">
+          <TableOfContents
+            items={tocItems}
+            label={contentsLabel}
+            variant="mobile"
+          />
+          <div className="article-content font-sans">{content}</div>
+          {!!frontmatter.tags?.length && (
+            <footer className="mt-10 flex flex-wrap gap-2 border-t border-border pt-6">
+              {frontmatter.tags.map((tag) => (
+                <Badge key={tag} variant="secondary">
+                  #{tag}
+                </Badge>
+              ))}
+            </footer>
+          )}
+        </div>
         {tocItems.length > 0 && (
-          <aside className="hidden w-52 shrink-0 lg:block">
+          <aside className="hidden lg:block lg:col-start-3 lg:row-start-2 lg:ml-16 lg:w-52">
             <div className="sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto">
-              {/* Table of Contents */}
-              <TableOfContents items={tocItems} variant="sidebar" />
+              <TableOfContents
+                items={tocItems}
+                label={contentsLabel}
+                variant="sidebar"
+              />
             </div>
           </aside>
         )}
-      </div>
+      </article>
     </div>
   );
 }

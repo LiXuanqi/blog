@@ -229,13 +229,32 @@
   }
 }
 
+/* Tint only light-mode post pages, including the fixed navigation. */
+html:not(.dark) body:has(.post-reading) {
+  --background: color-mix(in srgb, var(--plate-canvas), var(--highlight) 2%);
+  --code-block: color-mix(
+    in srgb,
+    var(--plate-code-surface),
+    var(--highlight) 4%
+  );
+  --border: color-mix(
+    in srgb,
+    var(--plate-surface-emphasis),
+    var(--highlight) 6%
+  );
+}
+
+.post-reading .article-content {
+  font-weight: 385;
+}
+
 /* Enhanced code block styling */
 @layer components {
   /* Shiki theme switching for manual dark mode */
   .dark .shiki,
   .dark .shiki span {
     color: var(--shiki-dark) !important;
-    background-color: var(--shiki-dark-bg) !important;
+
     font-style: var(--shiki-dark-font-style) !important;
     font-weight: var(--shiki-dark-font-weight) !important;
     text-decoration: var(--shiki-dark-text-decoration) !important;
@@ -249,7 +268,7 @@
 
   /* Style for inline code (not inside pre blocks) */
   :not(pre) > code {
-    @apply bg-code-inline text-code-inline-foreground px-1 py-0.5 rounded text-[0.875em] font-mono border border-code-border;
+    @apply bg-code-inline/70 text-code-inline-foreground px-0.75 py-0.5 rounded text-[0.875em] font-mono;
   }
 
   /* Ensure code inside pre blocks is not affected */
@@ -267,25 +286,44 @@
     word-break: normal;
   }
 
+  pre[data-wrapped="true"] code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
   /* Improve code block line numbers if used */
   .shiki .line {
     @apply px-0;
   }
 
-  /* Ensure proper spacing for Shiki code blocks */
-  .shiki {
-    padding: 0 !important;
-    margin: 0 !important;
+  /* Keep highlighted and plain snippets on the same code surface. */
+  pre.shiki {
+    background-color: var(--code-block) !important;
   }
 
-  /* Add proper spacing to code block containers */
-  pre.shiki {
-    padding: 1rem !important;
-    padding-right: 1rem !important;
-    overflow-x: auto !important;
-    white-space: pre !important;
-    word-wrap: normal !important;
-    max-width: 100% !important;
+  /* Local covers hide each edge shadow when that end of the snippet is visible. */
+  .code-scroll {
+    --scroll-surface: var(--code-block);
+  }
+  .article-table {
+    --scroll-surface: var(--background);
+  }
+  .code-scroll,
+  .article-table {
+    --edge: color-mix(in srgb, var(--foreground) 14%, transparent);
+    background-image:
+      linear-gradient(to right, var(--scroll-surface) 50%, transparent),
+      linear-gradient(to left, var(--scroll-surface) 50%, transparent),
+      linear-gradient(to right, var(--edge), transparent),
+      linear-gradient(to left, var(--edge), transparent);
+    background-position: left, right, left, right;
+    background-size:
+      24px 100%,
+      24px 100%,
+      12px 100%,
+      12px 100%;
+    background-repeat: no-repeat;
+    background-attachment: local, local, scroll, scroll;
   }
 
   /* Custom scrollbar for code blocks */
@@ -351,6 +389,100 @@
 .article-content th {
   white-space: nowrap;
 }
+.post-reading:lang(zh) :is(h1, h2, h3) {
+  font-family:
+    var(--font-source-serif), "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  line-height: 1.4;
+}
+.post-reading:lang(zh) .article-content :is(p, ul, ol, blockquote) {
+  font-size: clamp(1.0625rem, 2.5vw, 1.125rem);
+  line-height: 1.85;
+}
+.post-reading:lang(zh) .article-content > p {
+  margin-bottom: 1.5rem;
+}
+.article-content p > img:only-child {
+  margin-inline: auto;
+}
+/* Keep row labels legible as the other columns scroll behind them. */
+.article-table[data-overflow] table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.article-table[data-overflow] tr > :first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background-color: var(--background);
+  box-shadow: 1px 0 var(--border);
+}
+.article-table[data-overflow][data-scrolled] tr > :first-child::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 100%;
+  width: 0.625rem;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--foreground) 12%, transparent),
+    transparent
+  );
+}
+.article-table[data-overflow] th:first-child {
+  background-color: color-mix(in srgb, var(--muted) 60%, var(--background));
+}
+.table-cell-label {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .article-table:not(:has(.table-cell-label)) {
+    margin-inline: -0.75rem;
+
+    :is(th, td) {
+      @apply px-1.5 py-2 text-sm tabular-nums;
+    }
+    td {
+      white-space: nowrap;
+    }
+    tr > :first-child {
+      max-width: 42vw;
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+    table {
+      width: max-content;
+      min-width: 100%;
+    }
+  }
+
+  /* Keep the native headings available to assistive technology. */
+  .article-content table:has(.table-cell-label) {
+    @apply block;
+    overflow-wrap: anywhere;
+
+    thead {
+      @apply sr-only;
+    }
+    tbody {
+      @apply block divide-y divide-border;
+    }
+    tr {
+      @apply block space-y-3 p-4;
+    }
+    td {
+      @apply block border-0 p-0 text-left text-base;
+    }
+    td:first-child {
+      @apply font-semibold;
+    }
+    .table-cell-label {
+      @apply mb-0.5 block text-sm font-medium text-muted-foreground;
+    }
+  }
+}
+
 .article-content img {
   max-width: 100%;
   height: auto;

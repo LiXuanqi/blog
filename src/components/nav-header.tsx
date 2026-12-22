@@ -1,3 +1,4 @@
+import { ScrollHeader } from "./scroll-header";
 import Link from "next/link";
 import Image from "next/image";
 import { ThemeSelector } from "@/components/ui/theme-selector";
@@ -12,7 +13,7 @@ import {
 
 export default function NavHeader() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 h-28 border-b border-border bg-background sm:h-16">
+    <ScrollHeader>
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-background focus:p-3"
@@ -42,7 +43,7 @@ export default function NavHeader() {
           <ThemeSelector />
         </div>
       </nav>
-    </header>
+    </ScrollHeader>
   );
 }
 
