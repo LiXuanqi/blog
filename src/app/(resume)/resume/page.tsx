@@ -3,8 +3,9 @@ import { ArrowLeft, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { html } from "@/generated/resume/resume";
 import "@/generated/resume/resume.css";
+import "./screen.css";
 
-export const metadata = { title: "Resume" };
+export const metadata = { title: "Resume · Xuanqi Li" };
 
 export default function ResumePage() {
   return (

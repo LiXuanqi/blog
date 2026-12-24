@@ -1,7 +1,25 @@
 projects:
+  - id: 2
+    title: "OpenAI Terraform Provider"
+    description: "I wrote the first version of the provider for managing OpenAI resources with Terraform."
+    useCase: "A team needs a separate project for staging. With the provider, the project lives alongside the rest of the infrastructure in version control. A teammate can review the proposed change in a Terraform plan before anyone applies it."
+    example: |-
+      resource "openai_project" "staging" {
+        name = "staging"
+      }
+    docsUrl: "https://github.com/openai/terraform-provider-openai/blob/main/docs/resources/project.md"
+    technologies: ["Terraform", "OpenAI API"]
+    githubUrl: "https://github.com/openai/terraform-provider-openai"
+    status: "Initial version"
+    featured: true
+    year: "2026"
   - id: 1
-    title: "xgit - Enhanced Git Tool"
-    description: "An enhanced Git tool built with Rust that provides AI-powered commit messages, interactive branch management, and GitHub PR integration. Features smart branch pruning, statistics tracking, and seamless git passthrough."
+    title: "xgit"
+    description: "A Rust CLI I built to manage Git branches, draft commit messages with AI, and open GitHub pull requests."
+    useCase: "A local branch can look abandoned while its pull request is still open. The branch view pairs local branches with their GitHub pull requests. A dry run shows which merged branches are candidates for cleanup before anything is deleted."
+    example: |-
+      xg branch --stats
+      xg branch --prune-merged --dry-run
     technologies: ["Rust", "LLM", "GitHub API", "CLI"]
     githubUrl: "https://github.com/LiXuanqi/xgit"
     status: "Completed"

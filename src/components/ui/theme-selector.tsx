@@ -5,7 +5,6 @@ import { LaptopMinimal, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 const THEME_OPTIONS = [
   {
@@ -41,69 +40,71 @@ export function ThemeSelector() {
     THEME_OPTIONS[2];
   const CurrentIcon = currentOption.icon;
 
-  const handleBlur = (event: React.FocusEvent<HTMLDivElement>) => {
-    if (!containerRef.current?.contains(event.relatedTarget as Node | null)) {
-      setOpen(false);
-    }
-  };
+  const trigger = React.useRef<HTMLButtonElement>(null);
+  const menuId = React.useId();
+
+  function closeMenu() {
+    setOpen(false);
+    trigger.current?.focus();
+  }
+
+  React.useEffect(() => {
+    if (!open) return;
+    const outside = (event: PointerEvent) => {
+      if (!containerRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [open]);
 
   return (
     <div
       ref={containerRef}
       className="relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-      onBlur={handleBlur}
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          event.preventDefault();
+          closeMenu();
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
     >
       <Button
+        ref={trigger}
         variant="ghost"
         size="icon"
         onClick={() => setOpen((value) => !value)}
-        aria-haspopup="menu"
+        aria-controls={menuId}
         aria-expanded={open}
         aria-label={`Theme selector. Current theme: ${currentOption.label}.`}
         title={`Theme: ${currentOption.label}`}
       >
-        <CurrentIcon className="h-4 w-4" />
+        <CurrentIcon className="size-4" />
       </Button>
-
       <div
-        className={cn(
-          "absolute right-0 top-full z-50 mt-2 rounded-md border border-border bg-background p-1 shadow-md transition-all",
-          open
-            ? "visible translate-y-0 opacity-100"
-            : "invisible -translate-y-1 opacity-0",
-        )}
-        role="menu"
+        hidden={!open}
+        id={menuId}
+        className="absolute right-0 top-full z-50 mt-2 min-w-32 rounded-lg border border-border bg-background p-1 shadow-md"
+        role="group"
         aria-label="Theme options"
       >
-        {THEME_OPTIONS.map((option) => {
-          const Icon = option.icon;
-          const selected = option.value === currentTheme;
-
-          return (
-            <button
-              key={option.value}
-              type="button"
-              className={cn(
-                "relative flex size-9 items-center justify-center rounded-sm transition-colors",
-                "hover:bg-accent hover:text-accent-foreground",
-                "focus:bg-accent focus:text-accent-foreground focus:outline-none",
-                selected && "bg-accent text-accent-foreground",
-              )}
-              onClick={() => {
-                setTheme(option.value);
-                setOpen(false);
-              }}
-              role="menuitemradio"
-              aria-checked={selected}
-              aria-label={option.label}
-              title={option.label}
-            >
-              <Icon className="h-4 w-4" />
-            </button>
-          );
-        })}
+        {THEME_OPTIONS.map(({ value, label, icon: Icon }) => (
+          <button
+            key={value}
+            type="button"
+            className="flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-sm hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring aria-pressed:bg-accent aria-pressed:text-link"
+            aria-pressed={value === currentTheme}
+            onClick={() => {
+              setTheme(value);
+              closeMenu();
+            }}
+          >
+            <Icon aria-hidden size={16} />
+            {label}
+          </button>
+        ))}
       </div>
     </div>
   );

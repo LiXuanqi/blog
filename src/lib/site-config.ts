@@ -4,40 +4,24 @@ export const SITE_CONFIG = {
   copyrightName: "Xuanqi Li",
   title: "Xuanqi.dev",
   description:
-    "I’m a backend engineer. I write about software, systems, and what I learn along the way.",
+    "Xuanqi Li, software engineer at OpenAI, writes about databases, developer tools, and the craft of building software.",
 
   // Site Metadata
   siteTitle: "Xuanqi.dev",
   siteUrl: "https://www.xuanqi.dev",
-  siteDescription:
-    "Personal blog about web development, programming, and technology",
 
   // Page Descriptions
   blog: {
-    title: "Posts",
+    title: "Writing",
     description:
-      "Thoughts on web development, programming, and technology. I write about what I learn and build",
+      "Essays and notes on systems, developer tools, and the craft of building software.",
   },
 
-  // Homepage Sections
-  sections: {
-    blog: {
-      title: "Featured articles",
-      subtitle: "Essays, references, and working notes",
-    },
-  },
-
-  // Homepage selection, in display order. Missing or unpublished posts are omitted.
-  featuredPostSlugs: [
-    "lessons-from-the-best-code-reviewers",
-    "all-is-byte",
-    "union-find",
-    "4-basic-sort-algorithms",
-  ],
+  featuredPostSlug: "lessons-from-the-best-code-reviewers",
 
   // Navigation
   navigation: [
-    { text: "Posts", url: "/posts", icon: "blog" },
+    { text: "Writing", url: "/posts", icon: "blog" },
     { text: "Projects", url: "/projects", icon: "projects" },
     { text: "Links", url: "/links", icon: "links" },
     { text: "Resume", url: "/resume", icon: "resume" },

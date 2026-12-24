@@ -19,7 +19,11 @@ async function generate() {
     await readFile(resolve(root, config.source), "utf8"),
   );
   const template = getTemplate(config.template);
-  const fragment = renderFragment(resume, config.options, template);
+  const fragment = renderFragment(
+    resume,
+    { ...config.options, sections: config.screenSections },
+    template,
+  );
   const pdf = await exportPdf(renderDocument(resume, config.options, template));
 
   // Finish conversion and rendering before replacing any working artifacts.

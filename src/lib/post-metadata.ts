@@ -26,7 +26,9 @@ export function buildPostMetadata({
   const { title, date } = frontmatter;
   const description = frontmatter.description?.trim() || title;
   const image = new URL(
-    frontmatter.image?.trim() || SITE_CONFIG.assets.logo,
+    frontmatter.socialImage?.trim() ||
+      frontmatter.image?.trim() ||
+      SITE_CONFIG.assets.logo,
     SITE_CONFIG.siteUrl,
   ).href;
   const canonical = articleUrl(slug, language);

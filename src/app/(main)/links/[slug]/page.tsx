@@ -12,7 +12,7 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export default async function LinkPage({ params }: PageProps) {
+async function getLink(params: PageProps["params"]) {
   const { slug } = await params;
 
   const linkDocument = (await getGeneratedPostBySlugAsync(
@@ -24,6 +24,19 @@ export default async function LinkPage({ params }: PageProps) {
   if (!linkDocument) {
     notFound();
   }
+  return linkDocument;
+}
+
+export async function generateMetadata({ params }: PageProps) {
+  const { frontmatter } = await getLink(params);
+  return {
+    title: `${frontmatter.title} · Xuanqi Li`,
+    description: frontmatter.description,
+  };
+}
+
+export default async function LinkPage({ params }: PageProps) {
+  const linkDocument = await getLink(params);
 
   if (!hasLinkNotes(linkDocument.content) && linkDocument.frontmatter.url) {
     redirect(linkDocument.frontmatter.url);

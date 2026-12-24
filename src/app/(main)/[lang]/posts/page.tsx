@@ -8,6 +8,21 @@ interface PageProps {
   params: Promise<{ lang: string }>;
 }
 
+const archives = {
+  en: SITE_CONFIG.blog,
+  zh: {
+    title: "文章",
+    description: "关于系统原理、开发工具和软件工程实践的文章与笔记。",
+  },
+};
+
+export async function generateMetadata({ params }: PageProps) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const { title, description } = archives[lang];
+  return { title: `${title} · ${SITE_CONFIG.copyrightName}`, description };
+}
+
 export default async function PostsPageByLanguage({ params }: PageProps) {
   const { lang } = await params;
   if (!isLocale(lang)) {
@@ -18,8 +33,8 @@ export default async function PostsPageByLanguage({ params }: PageProps) {
 
   return (
     <PostListPage
-      title={SITE_CONFIG.blog.title}
-      description={SITE_CONFIG.blog.description}
+      language={lang}
+      {...archives[lang]}
       posts={posts}
       urlPrefix={`/${lang}/posts`}
     />

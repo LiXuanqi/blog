@@ -95,6 +95,7 @@ export type IndexListItem = {
   description?: string;
   image?: string;
   tags?: string[];
+  visible: boolean;
   audience_level?: import("../../src/lib/content/audience-level").AudienceLevel;
   category?: string;
   url?: string;

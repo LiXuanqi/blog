@@ -72,21 +72,21 @@
 :root {
   --radius: 0.5rem;
 
-  /* Base plates */
-  --plate-canvas: #ffffff;
-  --plate-surface: #f9fafb;
-  --plate-surface-muted: #f3f4f6;
-  --plate-surface-emphasis: #e5e7eb;
-  --plate-copy: #1f2937;
-  --plate-copy-muted: #6b7280;
-  --plate-copy-subtle: #9ca3af;
+  /* Base plates for paper and ink */
+  --plate-canvas: #faf9f6;
+  --plate-surface: #f6f3ed;
+  --plate-surface-muted: #f1ebe2;
+  --plate-surface-emphasis: #e4ded4;
+  --plate-copy: #29251f;
+  --plate-copy-muted: #6e665c;
+  --plate-copy-subtle: #88796a;
 
   /* Brand plates */
-  --plate-brand-strong: #1d4ed8;
-  --plate-brand: #2563eb;
+  --plate-brand-strong: #803317;
+  --plate-brand: #a64723;
   --plate-brand-bright: #60a5fa;
-  --plate-brand-soft: #eff6ff;
-  --plate-brand-soft-border: #bfdbfe;
+  --plate-brand-soft: #f6ede4;
+  --plate-brand-soft-border: #e5c6af;
   --plate-brand-foreground: #ffffff;
 
   /* Status plates */
@@ -100,9 +100,9 @@
   --plate-hero-end: #4338ca;
 
   /* Code plates */
-  --plate-code-surface: #f9fafb;
-  --plate-code-surface-muted: #f3f4f6;
-  --plate-code-copy: #374151;
+  --plate-code-surface: #f5f2ec;
+  --plate-code-surface-muted: #efe9e0;
+  --plate-code-copy: #3b352f;
 
   --background: var(--plate-canvas);
   --foreground: var(--plate-copy);
@@ -117,13 +117,13 @@
   --muted: var(--plate-surface-muted);
   --muted-foreground: var(--plate-copy-muted);
   --accent: var(--plate-surface-muted);
-  --accent-foreground: var(--plate-copy);
+  --accent-foreground: var(--plate-brand);
   --destructive: var(--plate-danger);
   --destructive-foreground: var(--plate-danger-foreground);
   --border: var(--plate-surface-emphasis);
   --border-muted: var(--plate-surface-muted);
   --input: var(--plate-surface-emphasis);
-  --ring: var(--plate-copy-subtle);
+  --ring: var(--plate-brand);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -162,7 +162,7 @@
   --hero-muted: rgb(255 255 255 / 0.8);
   --hero-panel: rgb(255 255 255 / 0.12);
   --hero-panel-hover: rgb(255 255 255 / 0.18);
-  --post-section-primary-border: var(--plate-mint);
+  --post-section-primary-border: var(--plate-brand);
 
   --nav-icon-paper: var(--plate-brand-foreground);
   --nav-icon-blog: #4f46e5;
@@ -177,18 +177,18 @@
 }
 
 .dark {
-  --plate-canvas: #0f172a;
-  --plate-surface: #1e293b;
-  --plate-surface-muted: #334155;
-  --plate-surface-emphasis: #475569;
-  --plate-copy: #f1f5f9;
-  --plate-copy-muted: #94a3b8;
-  --plate-copy-subtle: #64748b;
-  --plate-brand-strong: #93c5fd;
-  --plate-brand: #60a5fa;
+  --plate-canvas: #1c1b19;
+  --plate-surface: #252320;
+  --plate-surface-muted: #332e29;
+  --plate-surface-emphasis: #403b35;
+  --plate-copy: #edebe5;
+  --plate-copy-muted: #b8afa3;
+  --plate-copy-subtle: #978a7d;
+  --plate-brand-strong: #ffc2a0;
+  --plate-brand: #eca47e;
   --plate-brand-bright: #38bdf8;
-  --plate-brand-soft: #172554;
-  --plate-brand-soft-border: #1d4ed8;
+  --plate-brand-soft: #342820;
+  --plate-brand-soft-border: #724935;
   --plate-brand-foreground: #eff6ff;
   --plate-danger: #f87171;
   --plate-danger-foreground: #0f172a;
@@ -198,9 +198,9 @@
   --plate-pink: #f9a8d4;
   --plate-hero-mid: #7c3aed;
   --plate-hero-end: #3730a3;
-  --plate-code-surface: #111827;
-  --plate-code-surface-muted: #1f2937;
-  --plate-code-copy: #e5e7eb;
+  --plate-code-surface: #242220;
+  --plate-code-surface-muted: #322d28;
+  --plate-code-copy: #e9e4dc;
 
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
@@ -227,21 +227,6 @@
   body {
     @apply bg-background text-foreground;
   }
-}
-
-/* Tint only light-mode post pages, including the fixed navigation. */
-html:not(.dark) body:has(.post-reading) {
-  --background: color-mix(in srgb, var(--plate-canvas), var(--highlight) 2%);
-  --code-block: color-mix(
-    in srgb,
-    var(--plate-code-surface),
-    var(--highlight) 4%
-  );
-  --border: color-mix(
-    in srgb,
-    var(--plate-surface-emphasis),
-    var(--highlight) 6%
-  );
 }
 
 .post-reading .article-content {
@@ -501,7 +486,36 @@ html:not(.dark) body:has(.post-reading) {
 }
 
 @layer components {
-  .home-introduction {
-    @apply mx-auto grid max-w-4xl grid-cols-[3.5rem_minmax(0,1fr)] gap-x-4 gap-y-5 border-b border-border pb-8 pt-4 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-x-6 sm:gap-y-4 sm:pb-10 sm:pt-6;
+  .blog-column {
+    @apply mx-auto w-full max-w-[49rem] px-5 sm:px-6;
+  }
+
+  .blog-index {
+    @apply pt-9 pb-20 sm:pt-16;
+  }
+
+  /* Center the text and reserve space for the desktop contents list. */
+  .reading-grid {
+    @apply grid grid-cols-[1fr_minmax(0,650px)_1fr];
+  }
+
+  .reading-grid:has(> aside) {
+    @apply lg:grid-cols-[minmax(0,1fr)_650px_minmax(17rem,1fr)];
+  }
+
+  .reading-grid > aside {
+    @apply hidden lg:col-start-3 lg:ml-16 lg:block lg:w-52;
+  }
+
+  .home-page h2 {
+    @apply font-serif text-[1.625rem] leading-tight font-semibold tracking-tight sm:text-[1.875rem];
+  }
+
+  .blog-column time {
+    @apply shrink-0 font-mono text-xs font-normal text-muted-foreground;
+  }
+
+  #main-content a:focus-visible {
+    @apply rounded-sm outline-2 outline-offset-4 outline-ring;
   }
 }

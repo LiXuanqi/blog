@@ -1,71 +1,75 @@
+import Image from "next/image";
 import Link from "next/link";
+import { formatContentDate } from "@/lib/format-content-date";
 import type { PostPreview } from "@/components/post-preview";
-import { PostCard } from "@/components/ui/post-card";
-import type { Post } from "@/components/ui/types";
 
-type ManifestEntryPreview = PostPreview & {
-  url?: string;
-  directLink?: boolean;
-};
-
-interface ManifestEntryListProps {
-  posts: ReadonlyArray<ManifestEntryPreview>;
+export function PostEntry({
+  post,
+  urlPrefix = "/posts",
+  heading: Heading = "h2",
+}: {
+  post: PostPreview;
   urlPrefix?: string;
-  defaultCategory?: string;
+  heading?: "h2" | "h3";
+}) {
+  return (
+    <Link
+      href={`${urlPrefix}/${post.slug}`}
+      className="group flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7"
+    >
+      {post.image && (
+        <Image
+          src={post.image}
+          alt=""
+          width={480}
+          height={320}
+          sizes="(min-width: 640px) 232px, 100vw"
+          className="aspect-3/2 w-full shrink-0 rounded-lg object-cover sm:w-58"
+        />
+      )}
+      <div className="space-y-2">
+        {post.visible === false && (
+          <span className="font-mono text-xs text-link">
+            {post.language === "zh" ? "草稿" : "Draft"}
+          </span>
+        )}
+        <Heading className="text-balance font-serif text-2xl leading-tight font-medium tracking-tight group-hover:text-link sm:text-[1.625rem]">
+          {post.title}
+        </Heading>
+        {post.description && (
+          <p className="line-clamp-3 text-[0.9375rem] leading-6 text-muted-foreground">
+            {post.description}
+          </p>
+        )}
+        {post.date && (
+          <time className="block pt-1" dateTime={post.date}>
+            {formatContentDate(
+              post.date,
+              post.language === "zh" ? "zh-CN" : "en-US",
+            )}
+          </time>
+        )}
+      </div>
+    </Link>
+  );
 }
 
 export function ManifestEntryList({
   posts,
-  urlPrefix = "/posts",
-  defaultCategory = "Article",
-}: ManifestEntryListProps) {
-  const manifestPosts = toManifestPosts(posts, urlPrefix, defaultCategory);
-
+  urlPrefix,
+  heading,
+}: {
+  posts: readonly PostPreview[];
+  heading?: "h2" | "h3";
+  urlPrefix?: string;
+}) {
   return (
-    <div className="space-y-4">
-      {manifestPosts.map((post) => {
-        const href = post.url ?? urlPrefix;
-        const isExternal =
-          href.startsWith("http://") || href.startsWith("https://");
-
-        return (
-          <Link
-            key={href ?? post.title}
-            href={href}
-            target={isExternal ? "_blank" : undefined}
-            rel={isExternal ? "noopener noreferrer" : undefined}
-            className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          >
-            <div className="[&_button[data-slot=button]]:hidden [&_img]:transition-transform [&_img]:duration-300 [&>div]:transition-all [&>div]:duration-200 group-hover:[&_img]:scale-[1.03] group-hover:[&>div]:-translate-y-0.5 group-hover:[&>div]:border-link/25 group-hover:[&>div]:shadow-lg">
-              <PostCard
-                data={{ post }}
-                appearance={{
-                  variant: "horizontal",
-                  showAuthor: false,
-                  showCategory: false,
-                  hideAction: true,
-                }}
-              />
-            </div>
-          </Link>
-        );
-      })}
-    </div>
+    <ul className="divide-y divide-border">
+      {posts.map((post) => (
+        <li key={post.slug} className="py-8 first:pt-0">
+          <PostEntry post={post} urlPrefix={urlPrefix} heading={heading} />
+        </li>
+      ))}
+    </ul>
   );
-}
-
-function toManifestPosts(
-  posts: ReadonlyArray<ManifestEntryPreview>,
-  urlPrefix: string,
-  defaultCategory: string,
-): Post[] {
-  return posts.map((post) => ({
-    title: post.title,
-    excerpt: post.description,
-    coverImage: post.image,
-    publishedAt: post.date,
-    tags: post.tags ? [...post.tags] : undefined,
-    category: post.category ?? post.tags?.[0] ?? defaultCategory,
-    url: post.directLink ? post.url : `${urlPrefix}/${post.slug}`,
-  }));
 }

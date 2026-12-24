@@ -2,7 +2,8 @@
 title: Lessons from the Best Code Reviewers I've Known
 date: 2025-12-21
 description: "Five lessons on giving code-review feedback that helps engineers and their code improve."
-image: "/blog-covers/lessons-from-the-best-code-reviewers-cover-v2.png"
+image: "/blog-covers/lessons-from-the-best-code-reviewers.webp"
+socialImage: "/blog-covers/lessons-from-the-best-code-reviewers-cover-v2.png"
 tags: []
 visible: true
 ---

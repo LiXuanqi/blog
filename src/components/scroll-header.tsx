@@ -32,7 +32,7 @@ export function ScrollHeader({ children }: { children: ReactNode }) {
     <header
       ref={header}
       className={cn(
-        "fixed inset-x-0 top-0 z-50 h-22 border-b border-border bg-background sm:h-16",
+        "fixed inset-x-0 top-0 z-50 h-22 bg-background sm:h-16",
         "motion-safe:transition-transform motion-safe:duration-200 focus-within:translate-y-0 focus-within:transition-none",
         hidden && "-translate-y-full",
       )}

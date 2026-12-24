@@ -1,16 +1,26 @@
 export default function Hero({
   title,
   content,
+  action,
 }: {
   title: string;
   content: string;
+  action?: React.ReactNode;
 }) {
   return (
-    <div className="mb-12">
-      <h1 className="mb-4 text-4xl font-bold text-foreground md:text-5xl">
-        <span className="border-b-4 border-title-accent pb-1">{title}</span>
-      </h1>
-      <p className="max-w-2xl text-lg text-muted-foreground">{content}</p>
-    </div>
+    <header className="mb-10 space-y-3 sm:mb-12">
+      <div className="flex items-baseline justify-between gap-3">
+        <h1 className="font-serif text-4xl font-medium tracking-tight sm:text-5xl">
+          {title}
+          <span className="text-link" aria-hidden>
+            .
+          </span>
+        </h1>
+        {action}
+      </div>
+      <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+        {content}
+      </p>
+    </header>
   );
 }

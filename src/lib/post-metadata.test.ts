@@ -37,6 +37,21 @@ describe("buildPostMetadata", () => {
     expect(metadata.alternates?.languages).toBeUndefined();
   });
 
+  it("keeps the share card separate from the archive illustration", () => {
+    const metadata = buildPostMetadata({
+      slug: "sorting",
+      language: "en",
+      frontmatter: {
+        ...frontmatter,
+        image: "/sorting.webp",
+        socialImage: "/share.png",
+      },
+    });
+    const image = { url: "https://www.xuanqi.dev/share.png" };
+    expect(metadata.openGraph?.images).toEqual([image]);
+    expect(metadata.twitter?.images).toEqual([image.url]);
+  });
+
   it("uses a self-canonical URL and advertises only available translations", () => {
     const metadata = buildPostMetadata({
       slug: "sorting",

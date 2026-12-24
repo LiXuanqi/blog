@@ -16,7 +16,7 @@ const collections = {
   work: source.work,
   projects: source.projects,
 };
-const bullets = config.options.sections.flatMap((section) =>
+const bullets = config.screenSections.flatMap((section) =>
   (collections[section] || []).flatMap((item) => item.highlights ?? []),
 );
 const plain = (text) =>
@@ -76,6 +76,20 @@ try {
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
+  );
+  const dates = page.locator(".blog-entry-heading .blog-date");
+  assert((await dates.count()) > 0, "Expected dated résumé entries");
+  assert(
+    await dates.evaluateAll((elements) =>
+      elements.every((date) => {
+        const title = date.closest(".blog-entry-heading").querySelector("h3");
+        return (
+          date.getBoundingClientRect().top >=
+          title.getBoundingClientRect().bottom
+        );
+      }),
+    ),
+    "Mobile dates should sit below the job title",
   );
   if (output)
     await page.screenshot({

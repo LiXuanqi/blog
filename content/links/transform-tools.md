@@ -2,7 +2,7 @@
 title: "transform"
 url: "https://transform.tools/"
 category: "Tools"
-description: "Transform data between formats"
 directLink: true
+description: "Paste a JSON example and use the generated TypeScript types as a starting point."
 visible: true
 ---

@@ -14,6 +14,7 @@ type GeneratedListItem = {
   description?: string;
   image?: string;
   tags?: string[];
+  visible: boolean;
   audience_level?: import("./content/audience-level").AudienceLevel;
   category?: string;
   url?: string;
@@ -192,4 +193,9 @@ async function readJsonFileAsync<T>(
     }
     throw error;
   }
+}
+
+export async function getPublishedPosts(language: LanguageKey = "en") {
+  const posts = await getGeneratedPostListAsync("posts", language);
+  return posts.filter((post) => post.visible);
 }

@@ -3,7 +3,7 @@ title: "Performance Hints"
 url: "https://abseil.io/fast/hints.html"
 category: "Development"
 date: "2024-01-13"
-description: "Performance tuning suggestions from Jeff Dean and Sanjay."
+description: "The useful question here is when a quick estimate can save a costly redesign later."
 visible: true
 ---
 

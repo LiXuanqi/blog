@@ -5,7 +5,7 @@ import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: SITE_CONFIG.siteTitle,
-  description: SITE_CONFIG.siteDescription,
+  description: SITE_CONFIG.description,
 };
 
 export default function RootLayout({

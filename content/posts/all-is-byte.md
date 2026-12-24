@@ -1,8 +1,9 @@
 ---
 title: All is Byte
 date: 2025-08-15
-description: "A practical introduction to bytes, binary and hexadecimal conversion, primitive data storage, and how text encodings like UTF-8 turn characters into machine-readable data."
-image: "/blog-covers/all-is-byte-cover.png"
+description: "How numbers and text become bytes, from hexadecimal notation to UTF-8."
+image: "/blog-covers/all-is-byte.webp"
+socialImage: "/blog-covers/all-is-byte-cover.png"
 tags: ["OS"]
 audience_level: beginner
 visible: true

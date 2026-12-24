@@ -65,21 +65,21 @@ export default async function LinkDetailPage({ link }: LinkDetailPageProps) {
   });
 
   return (
-    <div className="mx-auto max-w-6xl px-6 pb-16 pt-8">
-      <div className="flex justify-center gap-12">
-        <article className="w-full min-w-0 max-w-[680px]">
+    <div className="px-5 pb-20 pt-8 sm:px-6 sm:pt-12">
+      <div className="reading-grid">
+        <article className="col-start-2 min-w-0">
           <header className="mb-8 border-b border-border pb-8">
             <Link
               href="/links"
-              className="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+              className="mb-6 inline-flex items-center gap-2 text-sm text-link hover:underline underline-offset-4"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to Links
             </Link>
-            <p className="mb-3 text-sm font-medium text-muted-foreground">
+            <p className="mb-3 font-mono text-xs text-muted-foreground">
               My notes
             </p>
-            <h1 className="font-serif text-3xl font-semibold leading-[1.15] text-balance text-foreground sm:text-[2.5rem]">
+            <h1 className="font-serif text-4xl font-medium leading-[1.12] tracking-tight text-balance sm:text-5xl">
               {frontmatter.title}
             </h1>
             {showDraftBanner && (
@@ -92,8 +92,11 @@ export default async function LinkDetailPage({ link }: LinkDetailPageProps) {
                 {frontmatter.description}
               </p>
             )}
-            <div className="mt-4 flex flex-wrap gap-3 text-xs text-muted-foreground">
+            <div className="mt-4 flex flex-wrap gap-3 font-mono text-xs text-muted-foreground">
               {frontmatter.category && <span>{frontmatter.category}</span>}
+              {frontmatter.date && frontmatter.category && (
+                <span aria-hidden>·</span>
+              )}
               {frontmatter.date && (
                 <time dateTime={frontmatter.date}>
                   {formatContentDate(frontmatter.date)}
@@ -105,7 +108,7 @@ export default async function LinkDetailPage({ link }: LinkDetailPageProps) {
                 href={frontmatter.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-link hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-link underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
               >
                 Open original source
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -137,7 +140,7 @@ export default async function LinkDetailPage({ link }: LinkDetailPageProps) {
           </footer>
         </article>
         {tocItems.length > 0 && (
-          <aside className="hidden w-52 shrink-0 lg:block">
+          <aside>
             <div className="sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto">
               <TableOfContents items={tocItems} variant="sidebar" />
             </div>

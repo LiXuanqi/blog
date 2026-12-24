@@ -8,10 +8,11 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeShiki from "@shikijs/rehype";
 import rehypeKatex from "rehype-katex";
-import Image from "next/image";
+import { getPublishedPosts } from "@/lib/generated-content";
 import Link from "next/link";
 import { AUDIENCE_LEVEL_LABELS } from "@/lib/content/audience-level";
-import { ArrowLeft } from "lucide-react";
+import { DogButton } from "./mascot";
+import { ArrowLeft, Bone } from "lucide-react";
 import { MarkdownDocument } from "@/lib/content/types";
 import { formatContentDate } from "@/lib/format-content-date";
 import { BlogFrontmatter } from "@/lib/content/frontmatter";
@@ -42,7 +43,7 @@ export default async function PostDetailPage({
   const backBaseUrl = "/posts";
   const backUrl = locale ? `/${locale}${backBaseUrl}` : backBaseUrl;
   const chinese = post.language === "zh";
-  const backText = chinese ? "返回文章列表" : "Back to Posts";
+  const backText = chinese ? "返回文章列表" : "All writing";
   const audienceLabels = chinese
     ? {
         everyone: "适合所有人",
@@ -52,7 +53,10 @@ export default async function PostDetailPage({
       }
     : AUDIENCE_LEVEL_LABELS;
   const contentsLabel = chinese ? "文章目录" : "On this page";
-  const coverImage = frontmatter.image;
+  const audience = frontmatter.audience_level;
+  const published = await getPublishedPosts(post.language);
+  const index = published.findIndex((entry) => entry.slug === post.slug);
+  const next = index >= 0 ? published[index + 1] : undefined;
 
   const { content } = await compileMDX({
     source: post.content,
@@ -118,16 +122,13 @@ export default async function PostDetailPage({
   });
 
   return (
-    <div className="px-6 pb-12 pt-5 sm:pt-8">
-      <article
-        lang={post.language}
-        className={`post-reading grid grid-cols-[1fr_minmax(0,650px)_1fr] ${tocItems.length ? "lg:grid-cols-[minmax(0,1fr)_650px_minmax(17rem,1fr)]" : ""}`}
-      >
-        <header className="col-start-2 min-w-0 mb-1 border-b border-border pb-3 sm:mb-8 sm:pb-6">
-          <div className="mb-3 sm:mb-5 flex items-center justify-between gap-4">
+    <div className="px-5 pb-20 pt-8 sm:px-6 sm:pt-12">
+      <article lang={post.language} className="post-reading reading-grid">
+        <header className="col-start-2 min-w-0 mb-6 border-b border-border pb-6 sm:mb-10 sm:pb-8">
+          <div className="mb-6 sm:mb-8 flex items-center justify-between gap-4">
             <Link
               href={backUrl}
-              className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex items-center gap-2 text-sm text-link transition-colors hover:underline underline-offset-4"
             >
               <ArrowLeft className="size-4" />
               {backText}
@@ -139,25 +140,19 @@ export default async function PostDetailPage({
             />
           </div>
           <div className="space-y-2 sm:space-y-4">
-            <h1 className="font-serif text-3xl font-semibold leading-[1.15] text-balance text-foreground sm:text-[2.5rem]">
+            <h1 className="font-serif text-4xl font-medium leading-[1.12] tracking-tight text-balance sm:text-5xl">
               {frontmatter.title}
             </h1>
-            {frontmatter.description && (
-              <p className="text-base leading-6 sm:text-lg sm:leading-relaxed text-muted-foreground">
-                {frontmatter.description}
-              </p>
-            )}
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-sm text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-2 font-mono text-xs text-muted-foreground">
               <span>{formattedDate}</span>
               <span aria-hidden="true">·</span>
               <span>{readingTime}</span>
-              <span aria-hidden="true">·</span>
-              <span>
-                <span className="sr-only">
-                  {chinese ? "适合读者：" : "Audience: "}
-                </span>
-                {audienceLabels[frontmatter.audience_level ?? "everyone"]}
-              </span>
+              {audience && audience !== "everyone" && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{audienceLabels[audience]}</span>
+                </>
+              )}
               {showDraftBanner && (
                 <Badge variant="outline" className="text-muted-foreground">
                   {chinese ? "草稿，尚未发布" : "Draft - not published"}
@@ -165,17 +160,6 @@ export default async function PostDetailPage({
               )}
             </div>
           </div>
-          {coverImage && (
-            <Image
-              src={coverImage}
-              alt={frontmatter.title}
-              width={1536}
-              height={1024}
-              sizes="(min-width: 640px) 480px, 240px"
-              priority
-              className="mx-auto mt-4 h-auto w-60 max-w-full rounded-xl sm:mt-6 sm:w-[480px]"
-            />
-          )}
         </header>
 
         <div className="col-start-2 min-w-0">
@@ -185,18 +169,39 @@ export default async function PostDetailPage({
             variant="mobile"
           />
           <div className="article-content font-sans">{content}</div>
-          {!!frontmatter.tags?.length && (
-            <footer className="mt-10 flex flex-wrap gap-2 border-t border-border pt-6">
-              {frontmatter.tags.map((tag) => (
-                <Badge key={tag} variant="secondary">
-                  #{tag}
-                </Badge>
-              ))}
-            </footer>
-          )}
+          <footer className="mt-12 space-y-6 border-t border-border pt-7">
+            {next && (
+              <div>
+                <p className="mb-2 text-sm text-muted-foreground">
+                  {chinese ? "继续阅读" : "Read next"}
+                </p>
+                <Link
+                  href={`${backUrl}/${next.slug}`}
+                  className="font-serif text-2xl leading-tight hover:text-link"
+                >
+                  {next.title} →
+                </Link>
+              </div>
+            )}
+            <div className="flex flex-wrap justify-between gap-4 text-sm text-link underline-offset-4">
+              <Link href={backUrl} className="hover:underline">
+                ← {backText}
+              </Link>
+              <DogButton
+                action="treat"
+                className="inline-flex items-center gap-1.5 hover:underline"
+              >
+                <Bone size={16} aria-hidden />
+                {chinese ? "给小狗一块零食" : "Treat the reviewer"}
+              </DogButton>
+              <a href="/rss.xml" className="hover:underline">
+                {chinese ? "订阅英文文章 RSS" : "Follow via RSS"}
+              </a>
+            </div>
+          </footer>
         </div>
         {tocItems.length > 0 && (
-          <aside className="hidden lg:block lg:col-start-3 lg:row-start-2 lg:ml-16 lg:w-52">
+          <aside className="lg:row-start-2">
             <div className="sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto">
               <TableOfContents
                 items={tocItems}

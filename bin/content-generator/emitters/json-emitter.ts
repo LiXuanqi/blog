@@ -50,6 +50,7 @@ export class JsonCollectionEmitter implements CollectionEmitter {
       indexItems.push({
         slug: canonicalSlug,
         title: String(document.frontmatter.title),
+        visible: document.frontmatter.visible === true,
         date:
           typeof document.frontmatter.date === "string"
             ? document.frontmatter.date

@@ -15,7 +15,7 @@ export const createMdxComponents = (language = "en") => ({
     return (
       <h1
         tabIndex={-1}
-        className="group relative scroll-mt-26 sm:scroll-mt-20 mb-6 mt-0 text-4xl font-semibold leading-tight tracking-tight text-foreground"
+        className="group relative scroll-mt-26 sm:scroll-mt-20 mb-6 mt-0 font-serif text-4xl font-semibold leading-tight tracking-tight text-foreground"
         {...props}
       >
         {children}
@@ -75,7 +75,7 @@ export const createMdxComponents = (language = "en") => ({
     return (
       <h4
         tabIndex={-1}
-        className="group relative scroll-mt-26 sm:scroll-mt-20 mb-3 mt-6 text-lg font-semibold leading-tight tracking-tight text-foreground"
+        className="group relative scroll-mt-26 sm:scroll-mt-20 mb-3 mt-6 font-serif text-xl font-semibold leading-tight tracking-tight text-foreground"
         {...props}
       >
         {children}
@@ -101,7 +101,7 @@ export const createMdxComponents = (language = "en") => ({
   ),
   blockquote: ({ children, ...props }: MDXComponentProps) => (
     <blockquote
-      className="my-7 border-l-2 border-border pl-5 [&_p]:text-muted-foreground text-base sm:text-lg leading-[1.68] text-muted-foreground"
+      className="my-7 border-l-2 border-link/50 pl-5 [&_p]:text-muted-foreground text-base sm:text-lg leading-[1.68] text-muted-foreground"
       {...props}
     >
       {children}
