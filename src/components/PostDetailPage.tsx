@@ -1,3 +1,4 @@
+import { getSeries } from "@/lib/series";
 import { createMdxComponents } from "@/components/mdx-components";
 import { TableOfContents } from "@/components/table-of-contents";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -55,6 +56,11 @@ export default async function PostDetailPage({
   const contentsLabel = chinese ? "文章目录" : "On this page";
   const audience = frontmatter.audience_level;
   const published = await getPublishedPosts(post.language);
+  const series = (await getSeries(post.language, published)).find((item) =>
+    item.posts.some((entry) => entry.slug === post.slug),
+  );
+  const related = series?.posts.filter((entry) => entry.slug !== post.slug);
+  const seriesUrl = series && `/${post.language}/series/${series.slug}`;
   const index = published.findIndex((entry) => entry.slug === post.slug);
   const next = index >= 0 ? published[index + 1] : undefined;
 
@@ -153,6 +159,11 @@ export default async function PostDetailPage({
                   <span>{audienceLabels[audience]}</span>
                 </>
               )}
+              {series && seriesUrl && (
+                <Link href={seriesUrl} className="text-link hover:underline">
+                  {chinese ? `${series.title}系列` : `${series.title} series`}
+                </Link>
+              )}
               {showDraftBanner && (
                 <Badge variant="outline" className="text-muted-foreground">
                   {chinese ? "草稿，尚未发布" : "Draft - not published"}
@@ -170,18 +181,41 @@ export default async function PostDetailPage({
           />
           <div className="article-content font-sans">{content}</div>
           <footer className="mt-12 space-y-6 border-t border-border pt-7">
-            {next && (
-              <div>
-                <p className="mb-2 text-sm text-muted-foreground">
-                  {chinese ? "继续阅读" : "Read next"}
-                </p>
-                <Link
-                  href={`${backUrl}/${next.slug}`}
-                  className="font-serif text-2xl leading-tight hover:text-link"
-                >
-                  {next.title} →
-                </Link>
-              </div>
+            {series && seriesUrl && related?.length ? (
+              <nav>
+                <h2 className="mb-2 text-sm text-muted-foreground">
+                  {chinese ? "本系列更多文章" : "More in this series"} ·{" "}
+                  <Link href={seriesUrl} className="text-link hover:underline">
+                    {series.title}
+                  </Link>
+                </h2>
+                <ul className="space-y-2">
+                  {related.map((entry) => (
+                    <li key={entry.slug}>
+                      <Link
+                        href={`${backUrl}/${entry.slug}`}
+                        className="font-serif text-2xl leading-tight hover:text-link"
+                      >
+                        {entry.title} →
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ) : (
+              next && (
+                <div>
+                  <p className="mb-2 text-sm text-muted-foreground">
+                    {chinese ? "继续阅读" : "Read next"}
+                  </p>
+                  <Link
+                    href={`${backUrl}/${next.slug}`}
+                    className="font-serif text-2xl leading-tight hover:text-link"
+                  >
+                    {next.title} →
+                  </Link>
+                </div>
+              )
             )}
             <div className="flex flex-wrap justify-between gap-4 text-sm text-link underline-offset-4">
               <Link href={backUrl} className="hover:underline">

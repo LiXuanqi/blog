@@ -1,0 +1,20 @@
+- slug: algorithms
+  en:
+    title: Algorithms
+    description: Explore sorting, connectivity, and other algorithmic problems through worked examples and code.
+  zh:
+    title: 算法
+    description: 用实例和代码讲解排序、连通性等算法问题。
+  posts:
+    - 4-basic-sort-algorithms
+    - union-find
+
+- slug: system-design
+  en:
+    title: System Design
+    description: Explore how distributed systems handle scale, failures, and the trade-offs between them.
+  zh:
+    title: 系统设计
+    description: 探索分布式系统如何应对规模增长和故障，以及设计中的取舍。
+  posts:
+    - kafka
