@@ -1,6 +1,6 @@
 ---
 title: "How I Manage My Dotfiles Across macOS and Linux with mise"
-date: 2026-12-28
+date: 2026-12-21
 description: "I use mise to share my shell setup across macOS and Linux. It also remembers which font I need for those little icons in my terminal."
 tags: ["mise", "Dotfiles", "Developer Tools"]
 audience_level: beginner
