@@ -1,6 +1,7 @@
 projects:
   - id: 2
     title: "OpenAI Terraform Provider"
+    image: "/projects/terraform.svg"
     description: "I wrote the first version of the provider for managing OpenAI resources with Terraform."
     useCase: "A team needs a separate project for staging. With the provider, the project lives alongside the rest of the infrastructure in version control. A teammate can review the proposed change in a Terraform plan before anyone applies it."
     example: |-
@@ -15,6 +16,7 @@ projects:
     year: "2026"
   - id: 1
     title: "xgit"
+    image: "/projects/xgit.svg"
     description: "A Rust CLI I built to manage Git branches, draft commit messages with AI, and open GitHub pull requests."
     useCase: "A local branch can look abandoned while its pull request is still open. The branch view pairs local branches with their GitHub pull requests. A dry run shows which merged branches are candidates for cleanup before anything is deleted."
     example: |-

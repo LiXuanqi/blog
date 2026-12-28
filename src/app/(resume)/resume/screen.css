@@ -1,15 +1,3 @@
-/* Browser printing follows the education-first PDF. */
-@media print {
-  [data-resume-sdk] .resume-blog .blog-body {
-    display: flex;
-    flex-direction: column;
-  }
-
-  [data-resume-sdk] .resume-blog .blog-body > section:first-of-type {
-    order: 1;
-  }
-}
-
 @media screen {
   [data-resume-sdk] .resume-blog .blog-body {
     overflow-wrap: anywhere;

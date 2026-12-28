@@ -1,0 +1,28 @@
+[
+  {
+    "company": "OpenAI",
+    "startDate": "2026-02",
+    "summary": "I work on analytics, billing, SDKs, and security for the OpenAI API. I wrote the first version of our Terraform provider."
+  },
+  {
+    "company": "Airtable",
+    "startDate": "2024-04",
+    "summary": "I helped build a relational database from scratch and designed a dual-write migration to keep Airtable running during the switch. I also sped up data exchange between Rust and TypeScript by 30%."
+  },
+  {
+    "company": "LinkedIn",
+    "startDate": "2021-08",
+    "summary": "I built backend services for LinkedIn Pages, where more than 67 million businesses managed their presence. Moving UI decisions to the server cut feature development time by 67%."
+  },
+  {
+    "company": "Yelp",
+    "startDate": "2020-01",
+    "summary": "I built location and keyword targeting for ad campaigns. Moving the daily inventory job from MapReduce to Spark cut runtime and cost by 75%."
+  },
+  {
+    "company": "Yelp",
+    "startDate": "2019-05",
+    "summary": "I built a Python tool to compare and backfill two years of Cassandra data, about 140 GB.",
+    "post": "lessons-from-the-best-code-reviewers"
+  }
+]

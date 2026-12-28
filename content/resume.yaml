@@ -11,11 +11,19 @@ basics:
     - network: LinkedIn
       url: https://www.linkedin.com/in/xuanqi-li
 work:
+  - name: OpenAI
+    position: Member of Technical Staff
+    startDate: 2026-02
+    current: true
+    highlights:
+      - Work on analytics, billing, SDKs, and security as part of the **API team**.
+      - >-
+        Authored the first version of the [OpenAI Terraform provider](https://github.com/openai/terraform-provider-openai).
   - name: Airtable
     position: Senior Software Engineer
     location: San Francisco, CA
     startDate: 2024-04
-    current: true
+    endDate: 2026-02
     highlights:
       - >-
         Airtable is a no-code platform for building custom databases and workflows with a

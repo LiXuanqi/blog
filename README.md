@@ -218,7 +218,9 @@ pnpm dev
 
 `pnpm build` generates HTML, scoped CSS, and `/resume.pdf` before compiling Next.js. `pnpm dev` generates them at startup. After changing the YAML during development, run `pnpm generate:resume` again. Configure template, paper, and sections in `resume.config.mjs`.
 
-The `/resume` page wraps generated HTML with blog navigation and a PDF download button. `/resume-online` redirects to `/resume`. Generated files are ignored by Git. The SDK and Chromium are build-time dependencies; production requests serve static artifacts.
+The web résumé at `/resume` uses the generated résumé data for contact details, jobs, and education. Edit `content/resume-web.json` to add a short summary and optional published post slug for a role, matching its company and start date. Featured entries in `content/projects.yaml` supply project links, optional images, and code examples.
+
+The paper layout at `/resume/print` uses the same configured sections as the PDF. Both pages support viewing and downloading the PDF and use the paper layout when printing. `/resume-online` redirects to `/resume`. Generated files are ignored by Git. The SDK and Chromium are build-time dependencies; production requests serve static artifacts.
 
 On Linux CI, install the browser and system libraries with `pnpm resume:install-browser --with-deps` before building. This can require elevated privileges. Browser installation is explicit and is not part of the build command.
 

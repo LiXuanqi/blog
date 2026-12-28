@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 154" width="400" height="154">
+  <defs>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".9" fill="#8a624d" opacity=".3"/></pattern>
+    <g id="cube" stroke="#643822" stroke-width="1.6" stroke-linejoin="round">
+      <path fill="#ed9059" d="M0 0 31 16v35L0 35Z"/>
+      <path fill="#ba5638" d="M31 16 62 0v35L31 51Z"/>
+      <path fill="#ffdb9e" d="M0 0 31-16 62 0 31 16Z"/>
+      <path stroke="#fff0ce" stroke-width="2.4" d="M7 11l16 8m-16-2 10 5"/>
+    </g>
+  </defs>
+  <path fill="#f5e6d2" d="M0 0h400v154H0z"/>
+  <path fill="url(#dots)" d="M0 0h400v154H0z"/>
+  <g stroke="#9b694a" fill="none" stroke-width="1.4">
+    <path d="M-8 118 77 75l68 34m114-2 63-32 90 45M81 0l119 62L320 0" stroke-dasharray="5 4"/>
+    <path d="M104 99 200 49l96 50-96 50Z" fill="#e8c3a2"/>
+    <circle cx="77" cy="75" r="4" fill="#fff4df"/><circle cx="322" cy="75" r="4" fill="#fff4df"/>
+  </g>
+  <use href="#cube" x="130" y="72"/><use href="#cube" x="208" y="72"/>
+  <use href="#cube" x="169" y="28"/>
+</svg>

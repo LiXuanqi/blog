@@ -5,6 +5,7 @@ import yaml from "js-yaml";
 export type Project = {
   id: number;
   title: string;
+  image?: string;
   description: string;
   useCase?: string;
   example?: string;

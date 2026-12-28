@@ -16,11 +16,12 @@ const collections = {
   work: source.work,
   projects: source.projects,
 };
-const bullets = config.screenSections.flatMap((section) =>
+const bullets = config.options.sections.flatMap((section) =>
   (collections[section] || []).flatMap((item) => item.highlights ?? []),
 );
 const plain = (text) =>
   text
+    .replace(/\[([^\]]+)\]\(https?:\/\/[^)]+\)/g, "$1")
     .replace(/(?<!\\)\*{1,2}/g, "")
     .replace(/\\([\\`*_\[\]])/g, "$1")
     .replace(/\s+/g, " ")
@@ -44,7 +45,49 @@ try {
   await page
     .getByRole("heading", { name: source.basics.name, exact: true })
     .waitFor();
-  assert.equal(await page.locator("[data-resume-sdk]").count(), 1);
+  const paper = page.locator("[data-resume-sdk]");
+  assert.equal(await paper.isVisible(), false);
+  const selected = page.getByRole("heading", { name: "Selected work" });
+  await selected.waitFor();
+  for (const job of source.work) {
+    assert(
+      await page.getByText(job.position, { exact: true }).first().isVisible(),
+    );
+  }
+  const view = page.getByRole("link", { name: "View PDF" });
+  assert.equal(await view.getAttribute("href"), "/resume.pdf");
+  assert.equal(await view.getAttribute("download"), null);
+  const examples = page.locator("details");
+  assert((await examples.count()) >= 2);
+  await examples.first().locator("summary").click();
+  assert(await examples.first().locator("code").isVisible());
+  if (output)
+    await page.screenshot({ path: resolve(output, "web.png"), fullPage: true });
+  await page.setViewportSize({ width: 375, height: 812 });
+  assert(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  if (output)
+    await page.screenshot({
+      path: resolve(output, "web-mobile.png"),
+      fullPage: true,
+    });
+  await page.emulateMedia({ media: "print" });
+  assert(await paper.isVisible());
+  assert(!(await selected.isVisible()));
+  await page.emulateMedia({ media: "screen" });
+  await page.setViewportSize({ width: 1280, height: 1000 });
+  await page.getByRole("link", { name: "Print", exact: true }).click();
+  await page.waitForURL("**/resume/print");
+  await paper.waitFor();
+  assert.equal(
+    await page
+      .getByRole("link", { name: "Web", exact: true })
+      .getAttribute("href"),
+    "/resume",
+  );
   assert.deepEqual(
     (await page.locator("[data-resume-sdk] li").allTextContents()).map(plain),
     bullets.map(plain),
@@ -108,7 +151,7 @@ try {
   );
   assert.deepEqual(errors, []);
   console.log(
-    `Verified /resume, ${bullets.length} source bullets, PDF download bytes, mobile width, and print controls using installed Playwright.`,
+    `Verified /resume and /resume/print, ${bullets.length} source bullets, PDF download bytes, mobile width, and print controls using installed Playwright.`,
   );
 } finally {
   await browser.close();
