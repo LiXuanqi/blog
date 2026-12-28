@@ -1,3 +1,4 @@
+import { getSeries } from "@/lib/series";
 import PostListPage from "@/components/PostListPage";
 import { getGeneratedPostListAsync } from "@/lib/generated-content";
 import { SITE_CONFIG } from "@/lib/site-config";
@@ -36,6 +37,7 @@ export default async function PostsPageByLanguage({ params }: PageProps) {
       language={lang}
       {...archives[lang]}
       posts={posts}
+      series={await getSeries(lang, posts)}
       urlPrefix={`/${lang}/posts`}
     />
   );

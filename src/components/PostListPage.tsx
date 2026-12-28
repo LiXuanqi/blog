@@ -1,3 +1,5 @@
+import { SeriesCards } from "./SeriesCards";
+import type { Series } from "@/lib/series";
 import Link from "next/link";
 import Hero from "@/components/hero";
 import { ManifestEntryList } from "@/components/ManifestEntryList";
@@ -5,6 +7,7 @@ import type { PostPreview } from "@/components/post-preview";
 import type { LanguageKey } from "@/lib/content/types";
 
 interface PostListPageProps {
+  series?: Series[];
   title: string;
   description: string;
   posts: ReadonlyArray<PostPreview>;
@@ -13,6 +16,7 @@ interface PostListPageProps {
 }
 
 export default function PostListPage({
+  series = [],
   title,
   description,
   posts,
@@ -40,6 +44,7 @@ export default function PostListPage({
           </Link>
         }
       />
+      {series.length > 0 && <SeriesCards series={series} language={language} />}
       {published.length >= 8 && years.length > 1 ? (
         years.map((year) => (
           <section key={year}>
@@ -54,7 +59,11 @@ export default function PostListPage({
           </section>
         ))
       ) : (
-        <ManifestEntryList posts={published} urlPrefix={urlPrefix} />
+        <ManifestEntryList
+          posts={published}
+          heading={series.length ? "h3" : "h2"}
+          urlPrefix={urlPrefix}
+        />
       )}
       {drafts.length > 0 && (
         <details className="mt-6 border-t border-border">
