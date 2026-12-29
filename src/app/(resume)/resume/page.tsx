@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { ExperienceLink } from "./experience-link";
 import { Avatar } from "@/components/avatar";
 import { resume } from "@/generated/resume/resume";
 import { getPublishedPosts } from "@/lib/generated-content";
@@ -34,12 +35,17 @@ export default async function ResumePage() {
             {basics.name}
           </h1>
           <p className="mt-2 text-base sm:text-lg">
-            Software engineer{current && <> at {current.name}</>}
+            {current
+              ? `${current.position === "Member of Technical Staff" ? "MTS" : current.position} at ${current.name}`
+              : "Software engineer"}
           </p>
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-link [&_a]:inline-flex [&_a]:items-center [&_a]:gap-1 hover:[&_a]:underline">
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-link [&_a]:inline-flex [&_a]:items-center [&_a]:gap-1 [&_a:hover]:underline">
             <span className="inline-flex items-center gap-1 text-muted-foreground">
               <MapPin size={14} aria-hidden />
-              {basics.location.replace(/ \d{5}$/, "")}
+              {basics.location
+                .split(", ")
+                .at(-1)
+                ?.replace(/ \d{5}$/, "")}
             </span>
             <a href={`mailto:${basics.email}`}>
               <Mail size={14} aria-hidden />
@@ -134,10 +140,36 @@ export default async function ResumePage() {
                 </span>
               </div>
               <p className="text-sm font-medium text-link">{job.position}</p>
-              {role && (
+              {role?.highlights ? (
+                <ul className="mt-2 list-disc space-y-1 pl-5 leading-relaxed text-foreground/85 marker:text-muted-foreground">
+                  {role.highlights.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              ) : role?.summary ? (
                 <p className="mt-2 leading-relaxed text-foreground/85">
                   {role.summary}
                 </p>
+              ) : null}
+              {role?.links && (
+                <ul
+                  aria-label={`Related links for ${job.name}`}
+                  className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2"
+                >
+                  {role.links.map((link) => (
+                    <li
+                      key={link.url}
+                      className={
+                        role.links.length % 2 === 1 &&
+                        link === role.links.at(-1)
+                          ? "sm:col-span-2"
+                          : undefined
+                      }
+                    >
+                      <ExperienceLink {...link} />
+                    </li>
+                  ))}
+                </ul>
               )}
               {story && (
                 <Link

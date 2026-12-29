@@ -2,22 +2,84 @@
   {
     "company": "OpenAI",
     "startDate": "2026-02",
-    "summary": "I work on analytics, billing, SDKs, and security for the OpenAI API. I wrote the first version of our Terraform provider."
+    "highlights": [
+      "API team",
+      "Wrote the first version of the OpenAI Terraform provider. (The Git history was wiped before publication.)"
+    ],
+    "links": [
+      {
+        "source": "OpenAI Developers",
+        "format": "X video",
+        "title": "Redesigning the API dashboard",
+        "url": "https://x.com/OpenAIDevs/status/2122824859491205152",
+        "description": "See how developers can track spend, spot rate limits, and investigate errors by model, project, or API key.",
+        "duration": "0:23"
+      },
+      {
+        "source": "Tibo Sottiaux",
+        "format": "X post",
+        "title": "Day 2.2 · Simpler API usage tiers",
+        "url": "https://x.com/thsottiaux/status/2107548725359104441",
+        "description": "Five paid tiers became three. The total API payments needed to reach the highest tier dropped from $1,000 to $500."
+      },
+      {
+        "source": "OpenAI",
+        "format": "GitHub",
+        "title": "Terraform provider for OpenAI",
+        "url": "https://github.com/openai/terraform-provider-openai"
+      }
+    ]
   },
   {
     "company": "Airtable",
     "startDate": "2024-04",
-    "summary": "I helped build a relational database from scratch and designed a dual-write migration to keep Airtable running during the switch. I also sped up data exchange between Rust and TypeScript by 30%."
+    "summary": "I helped build a relational database from scratch and designed a dual-write migration to keep Airtable running during the switch. I also sped up data exchange between Rust and TypeScript by 30%.",
+    "links": [
+      {
+        "source": "Airtable Engineering",
+        "format": "Article",
+        "title": "Rewriting Our Database in Rust",
+        "url": "https://medium.com/airtable-eng/rewriting-our-database-in-rust-f64e37a482ef"
+      }
+    ]
   },
   {
     "company": "LinkedIn",
     "startDate": "2021-08",
-    "summary": "I built backend services for LinkedIn Pages, where more than 67 million businesses managed their presence. Moving UI decisions to the server cut feature development time by 67%."
+    "summary": "I built backend services for LinkedIn Pages, including competitor analytics and invitation credits for Page admins. Moving UI decisions to the server cut feature development time by 67%.",
+    "links": [
+      {
+        "source": "LinkedIn",
+        "format": "Product guide",
+        "title": "Competitor analytics for LinkedIn Pages",
+        "url": "https://www.linkedin.com/help/linkedin/answer/a553615"
+      },
+      {
+        "source": "LinkedIn",
+        "format": "Product guide",
+        "title": "How Page invitation credits work",
+        "url": "https://www.linkedin.com/help/linkedin/answer/a1313099"
+      }
+    ]
   },
   {
     "company": "Yelp",
     "startDate": "2020-01",
-    "summary": "I built location and keyword targeting for ad campaigns. Moving the daily inventory job from MapReduce to Spark cut runtime and cost by 75%."
+    "summary": "I built location and keyword targeting for ad campaigns. Moving the daily inventory job from MapReduce to Spark cut runtime and cost by 75%.",
+    "links": [
+      {
+        "source": "U.S. Chamber of Commerce",
+        "format": "Interview",
+        "title": "How Yelp expanded location targeting",
+        "url": "https://www.uschamber.com/co/good-company/the-leap/yelp-small-business-features"
+      },
+      {
+        "source": "Yelp",
+        "format": "PDF · p. 8",
+        "title": "Advertiser controls in the Q4 2021 shareholder letter",
+        "url": "https://s24.q4cdn.com/521204325/files/doc_financials/2021/q4/Yelp-Q4-2021-Letter-to-Shareholders.pdf#page=8"
+      }
+    ]
   },
   {
     "company": "Yelp",

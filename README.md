@@ -218,7 +218,9 @@ pnpm dev
 
 `pnpm build` generates HTML, scoped CSS, and `/resume.pdf` before compiling Next.js. `pnpm dev` generates them at startup. After changing the YAML during development, run `pnpm generate:resume` again. Configure template, paper, and sections in `resume.config.mjs`.
 
-The web résumé at `/resume` uses the generated résumé data for contact details, jobs, and education. Edit `content/resume-web.json` to add a short summary and optional published post slug for a role, matching its company and start date. Featured entries in `content/projects.yaml` supply project links, optional images, and code examples.
+The web résumé at `/resume` uses the generated résumé data for contact details, jobs, and education. Edit `content/resume-web.json` to add a short `summary` or a `highlights` array of bullets and an optional published post slug for a role, matching its company and start date. Featured entries in `content/projects.yaml` supply project links, optional images, and code examples.
+
+For public coverage, add a `links` array to the role in `content/resume-web.json`. Each entry has a `source` (publisher or author), `format` (for example `LinkedIn post`, `X post`, or `Report`), short `title`, and public HTTPS `url`. For an X post, use its canonical status URL and add a short `description`. Set `duration` (e.g. `0:23`) for video. Opening a preview loads X’s official widget in a dialog with personalization disabled. The original link stays available if the widget is blocked. Run `RESUME_TEST_X=1 pnpm test:resume` to check the live player. The default test blocks the widget to verify the fallback. Credit the actual author and distinguish product coverage from personal contributions.
 
 The paper layout at `/resume/print` uses the same configured sections as the PDF. Both pages support viewing and downloading the PDF and use the paper layout when printing. `/resume-online` redirects to `/resume`. Generated files are ignored by Git. The SDK and Chromium are build-time dependencies; production requests serve static artifacts.
 

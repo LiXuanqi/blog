@@ -33,6 +33,15 @@ try {
   const page = await browser.newPage({
     viewport: { width: 1280, height: 1000 },
   });
+  const liveX = process.env.RESUME_TEST_X === "1";
+  const widget = "https://platform.twitter.com/widgets.js";
+  let widgetRequested = false;
+  page.on("request", (request) => {
+    if (request.url() === widget) widgetRequested = true;
+  });
+  if (!liveX) {
+    await page.route(widget, (route) => route.abort());
+  }
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   const legacy = await page.request.get(`${base}/resume-online`, {
@@ -53,6 +62,92 @@ try {
     assert(
       await page.getByText(job.position, { exact: true }).first().isVisible(),
     );
+  }
+  assert.equal(widgetRequested, false);
+  const roles = JSON.parse(await readFile("content/resume-web.json", "utf8"));
+  for (const role of roles) {
+    if (!role.links) continue;
+    const cards = page.getByRole("list", {
+      name: `Related links for ${role.company}`,
+    });
+    for (const { title, url, duration } of role.links) {
+      assert.equal(new URL(url).protocol, "https:");
+      if (new URL(url).hostname !== "x.com") {
+        const card = cards.getByRole("link").filter({ hasText: title });
+        assert(await card.isVisible());
+        assert.equal(await card.getAttribute("href"), url);
+        continue;
+      }
+      const trigger = cards.getByRole("button").filter({ hasText: title });
+      assert(await trigger.isVisible());
+      if (!duration) await page.setViewportSize({ width: 375, height: 812 });
+      await trigger.click();
+      const dialog = page.getByRole("dialog", { name: title });
+      await dialog.waitFor();
+      assert.equal(
+        await dialog
+          .getByRole("link", { name: "Open on X" })
+          .getAttribute("href"),
+        url,
+      );
+      if (liveX) {
+        const frame = dialog.frameLocator('iframe[src*="/embed/Tweet"]');
+        await frame.locator("a:visible").first().waitFor({ timeout: 12000 });
+        assert(
+          (await dialog.locator("iframe").first().getAttribute("src")).includes(
+            url.split("/").pop(),
+          ),
+        );
+        if (duration) {
+          const video = frame.locator("video");
+          await video.waitFor();
+          await video.evaluate((element) =>
+            element.scrollIntoView({ block: "center", behavior: "instant" }),
+          );
+          await frame
+            .getByLabel(/Play Video/i)
+            .first()
+            .click();
+          await video.evaluate((element) => {
+            if (element.currentTime > 0) return;
+            return new Promise((resolve, reject) => {
+              const timer = setTimeout(
+                () => reject(new Error("X video did not play")),
+                10000,
+              );
+              element.addEventListener("timeupdate", () => {
+                if (element.currentTime > 0) {
+                  clearTimeout(timer);
+                  resolve();
+                }
+              });
+            });
+          });
+        }
+      } else {
+        await dialog
+          .getByText(/Preview unavailable/)
+          .waitFor({ timeout: 4000 });
+      }
+      assert(
+        await dialog.evaluate(
+          (element) => element.scrollWidth <= element.clientWidth,
+        ),
+      );
+      if (output)
+        await page.screenshot({
+          path: resolve(output, duration ? "video.png" : "post.png"),
+        });
+      if (liveX && duration)
+        await dialog.getByRole("button", { name: "Close preview" }).click();
+      else await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "detached" });
+      await page.setViewportSize({ width: 1280, height: 1000 });
+      assert.equal(
+        await page.locator('iframe[src*="/embed/Tweet"]').count(),
+        0,
+      );
+    }
   }
   const view = page.getByRole("link", { name: "View PDF" });
   assert.equal(await view.getAttribute("href"), "/resume.pdf");
@@ -77,6 +172,10 @@ try {
   await page.emulateMedia({ media: "print" });
   assert(await paper.isVisible());
   assert(!(await selected.isVisible()));
+  assert.equal(
+    await page.getByRole("list", { name: /Related links/ }).count(),
+    0,
+  );
   await page.emulateMedia({ media: "screen" });
   await page.setViewportSize({ width: 1280, height: 1000 });
   await page.getByRole("link", { name: "Print", exact: true }).click();
