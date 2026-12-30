@@ -7,6 +7,9 @@ import { NavDog } from "./mascot";
 import { ThemeSelector } from "@/components/ui/theme-selector";
 import { SITE_CONFIG } from "@/lib/site-config";
 
+const domain = SITE_CONFIG.siteTitle.toLowerCase();
+const suffixIndex = domain.lastIndexOf(".");
+
 export default function NavHeader() {
   return (
     <ScrollHeader>
@@ -24,11 +27,12 @@ export default function NavHeader() {
           <NavDog />
           <Link
             href="/"
-            aria-label={`${SITE_CONFIG.name} — home`}
+            aria-label={`${domain} — home`}
             className="flex w-fit items-center gap-2 rounded-md hover:text-link focus-visible:outline-2 focus-visible:outline-ring"
           >
-            <span className="font-serif text-xl font-semibold tracking-tight">
-              {SITE_CONFIG.copyrightName}
+            <span className="font-mono text-lg font-medium tracking-tight">
+              {domain.slice(0, suffixIndex)}
+              <span className="text-link">{domain.slice(suffixIndex)}</span>
             </span>
           </Link>
         </div>

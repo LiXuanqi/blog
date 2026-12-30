@@ -11,7 +11,7 @@ export default function HomeHero() {
         <h1 className="font-serif text-[clamp(1.65rem,7.7vw,3rem)] leading-tight font-medium tracking-tight">
           Hi, I’m{" "}
           <span className="relative whitespace-nowrap">
-            {SITE_CONFIG.copyrightName}
+            {SITE_CONFIG.name}
             <svg
               aria-hidden="true"
               viewBox="0 0 200 10"
@@ -26,12 +26,12 @@ export default function HomeHero() {
       </div>
       <div className="space-y-3 text-base leading-relaxed text-foreground/80 sm:text-lg">
         <p>
-          I’m a{" "}
+          I work on the{" "}
           <strong className="font-medium text-foreground">
-            software engineer on the API team at OpenAI
+            API team at OpenAI
           </strong>
-          . At Airtable, I helped build a relational database from scratch.
-          Before that, I built tools for millions of businesses at LinkedIn.
+          . Previously, I helped build a relational database from scratch at
+          Airtable and built tools for millions of businesses at LinkedIn.
         </p>
         <p>
           I like figuring out what happens behind a simple API call, usually
