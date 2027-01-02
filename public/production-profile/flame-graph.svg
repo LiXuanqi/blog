@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="604" viewBox="0 0 600 302" font-family="Arial, sans-serif" fill="#172e40">
+  <title>Illustrative flame graph of a column drop</title>
+  <desc>The schema cache lookup occupies a wider stack than tuple reconstruction. Most of that lookup branch is spent reloading the schema. Frame widths and names are illustrative.</desc>
+  <rect width="600" height="302" rx="14" fill="#f7f6f1"/>
+  <text x="22" y="34" font-size="21" font-weight="bold">DROP COLUMN</text>
+  <text x="578" y="34" text-anchor="end" font-size="18" fill="#536573">Illustrative flame graph</text>
+  <path d="M22 49H578" stroke="#d7dbd7"/>
+  <g stroke="#f7f6f1" stroke-width="2" stroke-linejoin="round">
+    <path fill="#edab60" d="M21 230h558v42H21z"/>
+    <path fill="#f47f62" d="M21 188h329v42H21z"/>
+    <path fill="#ffcb6e" d="M350 188h205v42H350z"/>
+    <path fill="#edb98b" d="M555 188h24v42h-24z"/>
+    <path fill="#fa9a69" d="M21 146h299v42H21z"/>
+    <path fill="#ffc48e" d="M320 146h23v42h-23z"/>
+    <path fill="#ffdf89" d="M350 146h160v42H350z"/>
+    <path fill="#f7aa5d" d="M510 146h36v42h-36z"/>
+    <path fill="#fdb879" d="M21 118h209v28H21z M461 118h30v28h-30z"/>
+    <path fill="#ef876c" d="M230 118h73v28h-73z M21 90h125v28H21z"/>
+    <path fill="#fed783" d="M146 90h55v28h-55z M21 66h85v24H21z M350 118h111v28H350z"/>
+    <path fill="#f89d61" d="M350 90h75v28h-75z M230 90h39v28h-39z"/>
+  </g>
+  <g font-size="19" text-anchor="middle" fill="#34251e">
+    <text x="300" y="258">Drop column</text>
+    <text x="185" y="216" font-weight="bold">Schema cache lookup</text>
+    <text x="452" y="216" font-weight="bold">Rebuild tuple</text>
+    <text x="170" y="174">Reload schema</text>
+    <text x="430" y="174">Copy fields</text>
+  </g>
+  <text x="300" y="292" text-anchor="middle" font-size="16" fill="#536573">Wider frames mean more samples.</text>
+</svg>
