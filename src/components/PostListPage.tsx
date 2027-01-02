@@ -25,7 +25,14 @@ export default function PostListPage({
 }: PostListPageProps) {
   const chinese = language === "zh";
   const alternate = chinese ? "en" : "zh";
-  const published = posts.filter((post) => post.visible !== false);
+  const algorithmSlugs = new Set(
+    series
+      .find((item) => item.slug === "algorithms")
+      ?.posts.map((post) => post.slug),
+  );
+  const published = posts.filter(
+    (post) => post.visible !== false && !algorithmSlugs.has(post.slug),
+  );
   const drafts = posts.filter((post) => post.visible === false);
   const years = [...new Set(published.map((post) => post.date.slice(0, 4)))];
   return (
@@ -45,7 +52,13 @@ export default function PostListPage({
         }
       />
       {series.length > 0 && <SeriesCards series={series} language={language} />}
-      {published.length >= 8 && years.length > 1 ? (
+      {series.length > 0 && published.length > 0 && (
+        <h2 className="mb-6 font-serif text-2xl">
+          {chinese ? "全部文章" : "All posts"}
+        </h2>
+      )}
+      {published.length === 0 ? null : published.length >= 8 &&
+        years.length > 1 ? (
         years.map((year) => (
           <section key={year}>
             <h2 className="mb-5 border-b border-border pb-2 font-serif text-3xl">

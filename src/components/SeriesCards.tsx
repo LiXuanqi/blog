@@ -61,39 +61,34 @@ export function SeriesCards({
 }) {
   const chinese = language === "zh";
   return (
-    <>
-      <section className="mb-10">
-        <h2 className="mb-4 font-serif text-2xl">
-          {chinese ? "系列" : "Series"}
-        </h2>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {series.map(({ slug, title, posts }) => (
-            <Link
-              key={slug}
-              href={`/${language}/series/${slug}`}
-              className="group flex items-center gap-4 rounded-xl border border-border bg-muted/60 p-4 transition-colors hover:border-link only:col-span-full"
-            >
-              <SeriesArt slug={slug} />
-              <div>
-                <h3 className="font-serif text-xl font-medium group-hover:text-link">
-                  {title}
-                </h3>
-                <p className="text-sm text-muted-foreground">
-                  {chinese
-                    ? `${posts.length} 篇文章`
-                    : `${posts.length} ${posts.length === 1 ? "post" : "posts"}`}
-                </p>
-              </div>
-              <span aria-hidden="true" className="ml-auto text-xl text-link">
-                →
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-      <h2 className="mb-6 font-serif text-2xl">
-        {chinese ? "全部文章" : "All posts"}
+    <section className="mb-10">
+      <h2 className="mb-4 font-serif text-2xl">
+        {chinese ? "系列" : "Series"}
       </h2>
-    </>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {series.map(({ slug, title, posts }) => (
+          <Link
+            key={slug}
+            href={`/${language}/series/${slug}`}
+            className="group flex items-center gap-4 rounded-xl border border-border bg-muted/60 p-4 transition-colors hover:border-link only:col-span-full"
+          >
+            <SeriesArt slug={slug} />
+            <div>
+              <h3 className="font-serif text-xl font-medium group-hover:text-link">
+                {title}
+              </h3>
+              <p className="text-sm text-muted-foreground">
+                {chinese
+                  ? `${posts.length} 篇文章`
+                  : `${posts.length} ${posts.length === 1 ? "post" : "posts"}`}
+              </p>
+            </div>
+            <span aria-hidden="true" className="ml-auto text-xl text-link">
+              →
+            </span>
+          </Link>
+        ))}
+      </div>
+    </section>
   );
 }
